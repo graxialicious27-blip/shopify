@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classic Books Store - Home</title>
+  <link rel="stylesheet" href="book_store_theme.css">
+  <style>
+    /* Additional styles for demo purposes */
+    .demo-notice {
+      background-color: #f5f5dc;
+      padding: 10px;
+      text-align: center;
+      font-style: italic;
+    }
+    
+    /* Placeholder images */
+    .placeholder-img {
+      background-color: #f5f5dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b4513;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-notice">
+    This is a mockup HTML preview of how your Shopify classic books store could look. In the actual Shopify store, this would be rendered using Liquid templates.
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">Classic Books</a>
+      
+      <nav class="navigation">
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Collections</a>
+        <a href="#">Authors</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+      
+      <div class="header-actions">
+        <form class="search-form">
+          <input type="search" class="search-input" placeholder="Search books...">
+          <div class="search-autocomplete"></div>
+        </form>
+        
+        <a href="#" class="reading-list-link">
+          <span class="reading-list-icon">📚</span>
+          <span class="reading-list-count hidden">0</span>
+        </a>
+        
+        <a href="#" class="cart-link">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <h1>Discover the World's Greatest Literature</h1>
+      <p>Explore our curated collection of timeless classics that have shaped generations of readers.</p>
+      <a href="#" class="button hero-button">Browse Collection</a>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="featured-collections">
+    <div class="collection-container">
+      <h2>Featured Collections</h2>
+      
+      <div class="collections-grid">
+        <!-- Collection 1 -->
+        <div class="collection-card">
+          <a href="#" class="collection-card-link">
+            <div class="collection-card-image placeholder-img" style="height: 200px;">
+              <span>19th Century Classics</span>
+            </div>
+            <div class="collection-card-content">
+              <h3 class="collection-card-title">19th Century Classics</h3>
+              <p class="collection-card-description">Explore the golden age of literature with these timeless masterpieces.</p>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Collection 2 -->
+        <div class="collection-card">
+          <a href="#" class="collection-card-link">
+            <div class="collection-card-image placeholder-img" style="height: 200px;">
+              <span>British Authors</span>
+            </div>
+            <div class="collection-card-content">
+              <h3 class="collection-card-title">British Authors</h3>
+              <p class="collection-card-description">Discover the rich literary tradition of Austen, Dickens, the Brontës, and more.</p>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Collection 3 -->
+        <div class="collection-card">
+          <a href="#" class="collection-card-link">
+            <div class="collection-card-image placeholder-img" style="height: 200px;">
+              <span>American Literature</span>
+            </div>
+            <div class="collection-card-content">
+              <h3 class="collection-card-title">American Literature</h3>
+              <p class="collection-card-description">From Twain to Fitzgerald, explore the American literary landscape.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestsellers -->
+  <section class="bestsellers">
+    <div class="collection-container">
+      <div class="collection-header">
+        <h2>Bestselling Classics</h2>
+        <a href="#" class="view-all">View All</a>
+      </div>
+      
+      <div class="book-grid">
+        <!-- Book 1 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Pride and Prejudice</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Pride and Prejudice</a>
+            </h3>
+            
+            <p class="book-card-author">By Jane Austen</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 2 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Great Expectations</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Great Expectations</a>
+            </h3>
+            
+            <p class="book-card-author">By Charles Dickens</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 3 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Moby-Dick</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Moby-Dick</a>
+            </h3>
+            
+            <p class="book-card-author">By Herman Melville</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 4 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Jane Eyre</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Jane Eyre</a>
+            </h3>
+            
+            <p class="book-card-author">By Charlotte Brontë</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Book -->
+  <section class="featured-book">
+    <div class="collection-container">
+      <div class="featured-book-layout">
+        <div class="featured-book-image">
+          <div class="placeholder-img" style="height: 400px;">
+            <span>The Great Gatsby</span>
+          </div>
+        </div>
+        
+        <div class="featured-book-content">
+          <span class="featured-label">Featured Classic</span>
+          <h2 class="featured-book-title">The Great Gatsby</h2>
+          <p class="featured-book-author">By F. Scott Fitzgerald</p>
+          <div class="featured-book-description">
+            <p>Set in the Jazz Age on Long Island, the novel depicts narrator Nick Carraway's interactions with mysterious millionaire Jay Gatsby and Gatsby's obsession to reunite with his former lover, Daisy Buchanan.</p>
+            <p>A literary classic at its finest, The Great Gatsby explores themes of decadence, idealism, resistance to change, social upheaval, and excess, creating a portrait of the Roaring Twenties that has been described as a cautionary tale regarding the American Dream.</p>
+          </div>
+          <p class="wholesale-notice"><strong>Wholesale Only</strong></p>
+          <a href="#" class="button featured-book-button">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="new-arrivals">
+    <div class="collection-container">
+      <div class="collection-header">
+        <h2>New Arrivals</h2>
+        <a href="#" class="view-all">View All</a>
+      </div>
+      
+      <div class="book-grid">
+        <!-- Book 1 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>The Odyssey</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">The Odyssey</a>
+            </h3>
+            
+            <p class="book-card-author">By Homer</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 2 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Frankenstein</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Frankenstein</a>
+            </h3>
+            
+            <p class="book-card-author">By Mary Shelley</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 3 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>Dracula</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">Dracula</a>
+            </h3>
+            
+            <p class="book-card-author">By Bram Stoker</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+        
+        <!-- Book 4 -->
+        <div class="book-card">
+          <div class="book-card-image">
+            <a href="#">
+              <div class="placeholder-img" style="height: 100%;">
+                <span>The Picture of Dorian Gray</span>
+              </div>
+            </a>
+            
+            <div class="book-card-actions">
+              <button type="button" class="book-card-action quick-view-button" data-product-url="#" title="Quick View">
+                <span>👁️</span>
+              </button>
+              
+              <button type="button" class="book-card-action add-to-reading-list" title="Add to Reading List">
+                <span>📚</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-card-content">
+            <h3 class="book-card-title">
+              <a href="#">The Picture of Dorian Gray</a>
+            </h3>
+            
+            <p class="book-card-author">By Oscar Wilde</p>
+            
+            <p class="wholesale-notice">
+              <strong>Wholesale Only</strong>
+            </p>
+            
+            <button type="button" class="button book-card-button">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author Spotlight -->
+  <section class="author-spotlight">
+    <div class="collection-container">
+      <h2>Author Spotlight</h2>
+      
+      <div class="author-spotlight-content">
+        <div class="author-spotlight-image">
+          <div class="placeholder-img" style="height: 300px; width: 300px; border-radius: 50%;">
+            <span>Jane Austen</span>
+          </div>
+        </div>
+        
+        <div class="author-spotlight-info">
+          <h3 class="author-spotlight-name">Jane Austen</h3>
+          <p class="author-spotlight-dates">1775 - 1817</p>
+          <div class="author-spotlight-bio">
+            <p>Jane Austen was an English novelist known primarily for her six major novels, which interpret, critique and comment upon the British landed gentry at the end of the 18th century. Austen's plots often explore the dependence of women on marriage in the pursuit of favorable social standing and economic security.</p>
+            <p>Her works critique the novels of sensibility of the second half of the 18th century and are part of the transition to 19th-century literary realism. Her use of biting irony, along with her realism, humor, and social commentary, have long earned her acclaim among critics, scholars, and popular audiences alike.</p>
+          </div>
+          <a href="#" class="button author-spotlight-button">View All Books</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="collection-container">
+      <div class="newsletter-content">
+        <h2>Join Our Literary Community</h2>
+        <p>Subscribe to our newsletter for exclusive offers, reading recommendations, and updates on new classic editions.</p>
+        
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Your email address" required>
+          <button type="submit" class="button newsletter-button">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <ul class="footer-links">
+          <li><a href="#">All Books</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Bestsellers</a></li>
+          <li><a href="#">Special Editions</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Collections</h3>
+        <ul class="footer-links">
+          <li><a href="#">19th Century Classics</a></li>
+          <li><a href="#">British Literature</a></li>
+          <li><a href="#">American Literature</a></li>
+          <li><a href="#">World Classics</a></li>
+          <li><a href="#">Poetry Collections</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Information</h3>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-newsletter">
+        <h3>Newsletter</h3>
+        <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+        
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Your email address" required>
+          <button type="submit" class="button newsletter-button">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 Classic Books Store. All rights reserved.</p>
+      
+      <div class="footer-social">
+        <a href="#" class="social-icon">📘</a>
+        <a href="#" class="social-icon">📱</a>
+        <a href="#" class="social-icon">📷</a>
+        <a href="#" class="social-icon">📺</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal (Hidden by default) -->
+  <div class="book-quick-view-modal" id="quick-view-modal">
+    <div class="quick-view-content">
+      <button class="quick-view-close">&times;</button>
+      <div class="quick-view-body">
+        <!-- Content will be loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Sample Modal (Hidden by default) -->
+  <div class="book-sample-modal" id="book-sample-modal">
+    <div class="book-sample-content">
+      <div class="book-sample-header">
+        <h3 class="book-sample-title">Book Sample</h3>
+        <button class="book-sample-close">&times;</button>
+      </div>
+      <div class="book-sample-pages">
+        <!-- Content will be loaded dynamically -->
+      </div>
+      <div class="book-sample-footer">
+        <div class="book-sample-pagination">
+          <button class="book-sample-prev" disabled>Previous Page</button>
+          <span class="book-sample-page-number">Page 1 of 5</span>
+          <button class="book-sample-next">Next Page</button>
+        </div>
+        <button class="book-sample-wholesale">Request Wholesale Information</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="book_store_enhancements.js"></script>
+</body>
+</html>

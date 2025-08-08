@@ -1,0 +1,456 @@
+{% comment %}
+  Book Product Template
+  A custom template for displaying classic book products in a Shopify store.
+  
+  This template includes:
+  - Book cover display with image zoom
+  - Book details (title, author, price, etc.)
+  - Book synopsis
+  - Author information
+  - Reader reviews
+  - Related books
+  - Reading sample preview
+{% endcomment %}
+
+<div class="book-product-container">
+  <div class="product-container">
+    {% comment %} Breadcrumbs navigation {% endcomment %}
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/collections/all">Books</a></li>
+        {% if product.collections.first %}
+          <li><a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a></li>
+        {% endif %}
+        <li aria-current="page">{{ product.title }}</li>
+      </ol>
+    </nav>
+    
+    <div class="product-layout">
+      {% comment %} Product Images {% endcomment %}
+      <div class="product-images">
+        <div class="product-main-image-container">
+          {% if product.featured_image %}
+            <img 
+              src="{{ product.featured_image | img_url: '800x' }}" 
+              alt="{{ product.featured_image.alt | escape }}" 
+              class="product-main-image" 
+              id="ProductMainImage"
+              data-zoom-image="{{ product.featured_image | img_url: '1600x' }}"
+            >
+          {% else %}
+            <div class="product-image-placeholder">
+              <span>No image available</span>
+            </div>
+          {% endif %}
+        </div>
+        
+        {% if product.images.size > 1 %}
+          <div class="product-thumbnails">
+            {% for image in product.images %}
+              <img 
+                src="{{ image | img_url: '150x' }}" 
+                alt="{{ image.alt | escape }}" 
+                class="product-thumbnail {% if forloop.first %}active{% endif %}" 
+                data-main-image="{{ image | img_url: '800x' }}"
+                data-zoom-image="{{ image | img_url: '1600x' }}"
+                data-position="{{ forloop.index }}"
+              >
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      
+      {% comment %} Product Information {% endcomment %}
+      <div class="product-info">
+        <h1 class="product-title">{{ product.title }}</h1>
+        
+        {% comment %} Author information from metafields {% endcomment %}
+        {% if product.metafields.book.author %}
+          <p class="product-author">By {{ product.metafields.book.author }}</p>
+        {% endif %}
+        
+        {% comment %} Wholesale notice - price removed {% endcomment %}
+        <p class="wholesale-notice">
+          <strong>Wholesale Only</strong> - Please contact us for pricing information
+        </p>
+        
+        {% comment %} Short description {% endcomment %}
+        <div class="product-description">
+          {% if product.metafields.book.short_description %}
+            {{ product.metafields.book.short_description }}
+          {% else %}
+            {{ product.description | strip_html | truncatewords: 50 }}
+          {% endif %}
+        </div>
+        
+        {% comment %} Book details {% endcomment %}
+        <div class="book-details">
+          <div class="book-detail-item">
+            <span class="book-detail-icon">📄</span>
+            <span class="book-detail-label">Pages:</span>
+            <span class="book-detail-value">{{ product.metafields.book.pages | default: 'N/A' }}</span>
+          </div>
+          
+          <div class="book-detail-item">
+            <span class="book-detail-icon">🏛️</span>
+            <span class="book-detail-label">Publisher:</span>
+            <span class="book-detail-value">{{ product.metafields.book.publisher | default: 'N/A' }}</span>
+          </div>
+          
+          <div class="book-detail-item">
+            <span class="book-detail-icon">📅</span>
+            <span class="book-detail-label">Publication Date:</span>
+            <span class="book-detail-value">{{ product.metafields.book.publication_date | default: 'N/A' }}</span>
+          </div>
+          
+          <div class="book-detail-item">
+            <span class="book-detail-icon">📚</span>
+            <span class="book-detail-label">Genre:</span>
+            <span class="book-detail-value">{{ product.metafields.book.genre | default: 'N/A' }}</span>
+          </div>
+          
+          <div class="book-detail-item">
+            <span class="book-detail-icon">🔤</span>
+            <span class="book-detail-label">Language:</span>
+            <span class="book-detail-value">{{ product.metafields.book.language | default: 'English' }}</span>
+          </div>
+          
+          <div class="book-detail-item">
+            <span class="book-detail-icon">📖</span>
+            <span class="book-detail-label">Format:</span>
+            <span class="book-detail-value">{{ product.metafields.book.format | default: 'Paperback' }}</span>
+          </div>
+        </div>
+        
+        {% comment %} Wholesale inquiry section - replaced add to cart form {% endcomment %}
+        <div class="wholesale-inquiry">
+          <div class="product-variants">
+            {% if product.variants.size > 1 %}
+              <div class="product-format">
+                <span class="format-label">Available Formats:</span>
+                <ul class="format-list">
+                  {% for variant in product.variants %}
+                    <li>{{ variant.title }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+          
+          <div class="wholesale-actions">
+            <a href="/pages/wholesale-inquiry" class="button wholesale-inquiry-button">
+              Request Wholesale Information
+            </a>
+            
+            <button type="button" class="add-to-reading-list" 
+              data-product-id="{{ product.id }}" 
+              data-product-title="{{ product.title }}" 
+              data-product-author="{{ product.metafields.book.author }}" 
+              data-product-image="{{ product.featured_image | img_url: '200x' }}" 
+              data-product-url="{{ product.url }}">
+              <span class="reading-list-icon">📚</span>
+            </button>
+          </div>
+        </div>
+        
+        {% comment %} Reading sample button {% endcomment %}
+        {% if product.metafields.book.has_sample %}
+          <button type="button" class="book-sample-button" 
+            data-book-id="{{ product.id }}" 
+            data-book-title="{{ product.title }}" 
+            data-sample-pages="5">
+            <span class="sample-icon">👁️</span> Read Sample
+          </button>
+        {% endif %}
+        
+        {% comment %} Product meta information {% endcomment %}
+        <div class="product-meta">
+          <div class="product-meta-item">
+            <span class="meta-label">SKU:</span>
+            <span class="meta-value">{{ product.selected_or_first_available_variant.sku }}</span>
+          </div>
+          
+          {% if product.type != blank %}
+            <div class="product-meta-item">
+              <span class="meta-label">Category:</span>
+              <span class="meta-value">{{ product.type }}</span>
+            </div>
+          {% endif %}
+          
+          {% if product.tags.size > 0 %}
+            <div class="product-meta-item">
+              <span class="meta-label">Tags:</span>
+              <span class="meta-value">
+                {% for tag in product.tags %}
+                  <a href="/collections/all/{{ tag | handle }}" class="product-tag">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+              </span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Product Tabs {% endcomment %}
+    <div class="product-tabs">
+      <div class="tabs-navigation">
+        <button type="button" class="tab-button active" data-tab="synopsis">Synopsis</button>
+        <button type="button" class="tab-button" data-tab="author">About the Author</button>
+        <button type="button" class="tab-button" data-tab="reviews">Reviews</button>
+        <button type="button" class="tab-button" data-tab="shipping">Shipping & Returns</button>
+      </div>
+      
+      <div class="tab-content active" id="synopsis-tab">
+        <div class="tab-content-inner">
+          {% if product.metafields.book.synopsis %}
+            {{ product.metafields.book.synopsis }}
+          {% else %}
+            {{ product.description }}
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="tab-content" id="author-tab">
+        <div class="tab-content-inner">
+          {% if product.metafields.book.author_bio %}
+            <div class="author-bio">
+              {% if product.metafields.book.author_image %}
+                <div class="author-image">
+                  <img src="{{ product.metafields.book.author_image }}" alt="{{ product.metafields.book.author }}">
+                </div>
+              {% endif %}
+              <div class="author-content">
+                <h3>{{ product.metafields.book.author }}</h3>
+                {{ product.metafields.book.author_bio }}
+              </div>
+            </div>
+          {% else %}
+            <p>No author information available.</p>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="tab-content" id="reviews-tab">
+        <div class="tab-content-inner">
+          <div id="shopify-product-reviews" data-id="{{ product.id }}">{{ product.metafields.spr.reviews }}</div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="shipping-tab">
+        <div class="tab-content-inner">
+          <h3>Shipping Information</h3>
+          <p>We ship worldwide! Standard shipping takes 3-7 business days within the US and 7-14 business days for international orders.</p>
+          
+          <h3>Return Policy</h3>
+          <p>If you're not completely satisfied with your purchase, you can return it within 30 days for a full refund or exchange. Books must be in original condition with no damage or markings.</p>
+        </div>
+      </div>
+    </div>
+    
+    {% comment %} Related Books {% endcomment %}
+    <div class="related-books">
+      <h2>You May Also Like</h2>
+      <div class="book-grid">
+        {% assign related_limit = 4 %}
+        {% assign related_count = 0 %}
+        
+        {% comment %} First try to find products with the same author {% endcomment %}
+        {% if product.metafields.book.author %}
+          {% assign author_handle = product.metafields.book.author | handleize %}
+          {% for related_product in collections.all.products %}
+            {% if related_product.id != product.id and related_product.metafields.book.author and related_product.metafields.book.author | handleize == author_handle and related_count < related_limit %}
+              {% assign related_count = related_count | plus: 1 %}
+              {% include 'book-card', product: related_product %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        
+        {% comment %} Then try to find products in the same collection {% endcomment %}
+        {% if product.collections.first and related_count < related_limit %}
+          {% for related_product in product.collections.first.products %}
+            {% if related_product.id != product.id and related_count < related_limit %}
+              {% assign related_count = related_count | plus: 1 %}
+              {% include 'book-card', product: related_product %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        
+        {% comment %} If we still don't have enough, add some from the same product type {% endcomment %}
+        {% if product.type != blank and related_count < related_limit %}
+          {% for related_product in collections.all.products %}
+            {% if related_product.id != product.id and related_product.type == product.type and related_count < related_limit %}
+              {% assign related_count = related_count | plus: 1 %}
+              {% include 'book-card', product: related_product %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        
+        {% comment %} If we still don't have enough, add some random products {% endcomment %}
+        {% if related_count < related_limit %}
+          {% for related_product in collections.all.products limit: related_limit %}
+            {% if related_product.id != product.id and related_count < related_limit %}
+              {% assign related_count = related_count | plus: 1 %}
+              {% include 'book-card', product: related_product %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% comment %} Book Card Snippet Template {% endcomment %}
+{% comment %}
+  This snippet should be saved as 'book-card.liquid' in the snippets folder
+  It is used to display book products in a consistent card format
+{% endcomment %}
+{% assign product = product | default: nil %}
+{% if product != nil %}
+  <div class="book-card">
+    <div class="book-card-image">
+      <a href="{{ product.url }}">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | img_url: '450x' }}" alt="{{ product.featured_image.alt | escape }}">
+        {% else %}
+          <div class="book-image-placeholder">
+            <span>No image available</span>
+          </div>
+        {% endif %}
+      </a>
+      
+      <div class="book-card-actions">
+        <button type="button" class="book-card-action quick-view-button" data-product-url="{{ product.url }}" title="Quick View">
+          <span>👁️</span>
+        </button>
+        
+        <button type="button" class="book-card-action add-to-reading-list" 
+          data-product-id="{{ product.id }}" 
+          data-product-title="{{ product.title }}" 
+          data-product-author="{{ product.metafields.book.author }}" 
+          data-product-image="{{ product.featured_image | img_url: '200x' }}" 
+          data-product-url="{{ product.url }}" 
+          title="Add to Reading List">
+          <span>📚</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="book-card-content">
+      <h3 class="book-card-title">
+        <a href="{{ product.url }}">{{ product.title }}</a>
+      </h3>
+      
+      {% if product.metafields.book.author %}
+        <p class="book-card-author">By {{ product.metafields.book.author }}</p>
+      {% endif %}
+      
+      <p class="book-card-price">
+        {% if product.compare_at_price > product.price %}
+          <span class="book-card-price-regular">{{ product.compare_at_price | money }}</span>
+          <span class="book-card-price-sale">{{ product.price | money }}</span>
+        {% else %}
+          <span>{{ product.price | money }}</span>
+        {% endif %}
+      </p>
+      
+      <button type="button" class="button book-card-button" onclick="window.location.href='{{ product.url }}'">
+        View Details
+      </button>
+    </div>
+  </div>
+{% endif %}
+
+{% comment %} JavaScript for Product Page Functionality {% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Product image gallery
+    initProductGallery();
+    
+    // Quantity selector
+    initQuantitySelector();
+    
+    // Tabs functionality
+    initProductTabs();
+  });
+  
+  function initProductGallery() {
+    const mainImage = document.getElementById('ProductMainImage');
+    const thumbnails = document.querySelectorAll('.product-thumbnail');
+    
+    if (!mainImage || thumbnails.length === 0) return;
+    
+    // Initialize image zoom if available
+    if (typeof $.fn.ezPlus === 'function') {
+      $(mainImage).ezPlus({
+        zoomType: 'inner',
+        cursor: 'crosshair',
+        responsive: true
+      });
+    }
+    
+    // Thumbnail click event
+    thumbnails.forEach(thumbnail => {
+      thumbnail.addEventListener('click', function() {
+        // Update active thumbnail
+        thumbnails.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Update main image
+        const newImageSrc = this.getAttribute('data-main-image');
+        const newZoomSrc = this.getAttribute('data-zoom-image');
+        
+        mainImage.src = newImageSrc;
+        mainImage.setAttribute('data-zoom-image', newZoomSrc);
+        
+        // Reinitialize zoom
+        if (typeof $.fn.ezPlus === 'function') {
+          $(mainImage).ezPlus('destroy');
+          $(mainImage).ezPlus({
+            zoomType: 'inner',
+            cursor: 'crosshair',
+            responsive: true
+          });
+        }
+      });
+    });
+  }
+  
+  function initQuantitySelector() {
+    const quantityInput = document.getElementById('Quantity');
+    const decreaseBtn = document.querySelector('.quantity-decrease');
+    const increaseBtn = document.querySelector('.quantity-increase');
+    
+    if (!quantityInput || !decreaseBtn || !increaseBtn) return;
+    
+    decreaseBtn.addEventListener('click', function() {
+      if (quantityInput.value > 1) {
+        quantityInput.value = parseInt(quantityInput.value) - 1;
+      }
+    });
+    
+    increaseBtn.addEventListener('click', function() {
+      quantityInput.value = parseInt(quantityInput.value) + 1;
+    });
+  }
+  
+  function initProductTabs() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    if (!tabButtons.length || !tabContents.length) return;
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons and contents
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button and corresponding content
+        this.classList.add('active');
+        const tabId = this.getAttribute('data-tab');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
+  }
+</script>

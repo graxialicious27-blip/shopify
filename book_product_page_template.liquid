@@ -1,0 +1,458 @@
+{% comment %}
+  Classic Book Product Page Template
+  This template provides enhanced display for book products
+  To use: Create a new template in Shopify and paste this code
+{% endcomment %}
+
+<div class="book-product-container">
+  <div class="book-product-grid">
+    <!-- Product Image Gallery -->
+    <div class="book-product-gallery">
+      <div class="book-featured-image">
+        {{ product | img_url: '800x' | img_tag: product.title, 'book-main-image' }}
+      </div>
+      
+      {% if product.images.size > 1 %}
+        <div class="book-thumbnail-slider">
+          {% for image in product.images %}
+            <div class="book-thumbnail">
+              {{ image | img_url: '150x' | img_tag: product.title }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    
+    <!-- Product Information -->
+    <div class="book-product-info">
+      <h1 class="book-title">{{ product.title }}</h1>
+      
+      <!-- Author Information -->
+      {% if product.vendor %}
+        <div class="book-author">
+          <span class="book-by">by</span> <span class="book-author-name">{{ product.vendor }}</span>
+        </div>
+      {% endif %}
+      
+      <!-- Book Rating -->
+      <div class="book-rating">
+        {% render 'product-rating', product: product %}
+      </div>
+      
+      <!-- Wholesale Notice -->
+      <div class="wholesale-notice">
+        <strong>Wholesale Only</strong> - Please contact us for pricing information
+      </div>
+      
+      <!-- Book Format Information -->
+      <div class="wholesale-inquiry">
+        <div class="book-variants">
+          {% if product.variants.size > 1 %}
+            <div class="book-format-info">
+              <h4>Available Formats:</h4>
+              <ul class="format-list">
+                {% for variant in product.variants %}
+                  <li>{{ variant.title }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+        
+        <!-- Wholesale Inquiry Button -->
+        <div class="wholesale-actions">
+          <a href="/pages/wholesale-inquiry" class="wholesale-inquiry-button">
+            Request Wholesale Information
+          </a>
+        </div>
+      </div>
+      
+      <!-- Book Details Summary -->
+      <div class="book-summary">
+        <h3>Book Summary</h3>
+        <div class="book-description">
+          {{ product.description }}
+        </div>
+      </div>
+      
+      <!-- Book Details -->
+      <div class="book-details">
+        <h3>Book Details</h3>
+        <table class="book-details-table">
+          <tr>
+            <th>Format:</th>
+            <td>{{ product.selected_or_first_available_variant.title }}</td>
+          </tr>
+          {% if product.metafields.book.isbn %}
+          <tr>
+            <th>ISBN:</th>
+            <td>{{ product.metafields.book.isbn }}</td>
+          </tr>
+          {% endif %}
+          {% if product.metafields.book.pages %}
+          <tr>
+            <th>Pages:</th>
+            <td>{{ product.metafields.book.pages }}</td>
+          </tr>
+          {% endif %}
+          {% if product.metafields.book.published_date %}
+          <tr>
+            <th>Published:</th>
+            <td>{{ product.metafields.book.published_date }}</td>
+          </tr>
+          {% endif %}
+          {% if product.metafields.book.language %}
+          <tr>
+            <th>Language:</th>
+            <td>{{ product.metafields.book.language }}</td>
+          </tr>
+          {% endif %}
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Book Tabs Section -->
+  <div class="book-tabs">
+    <div class="book-tabs-header">
+      <button class="book-tab-button active" data-tab="synopsis">Synopsis</button>
+      <button class="book-tab-button" data-tab="author">About the Author</button>
+      <button class="book-tab-button" data-tab="reviews">Reviews</button>
+    </div>
+    
+    <div class="book-tab-content">
+      <div id="synopsis" class="book-tab-panel active">
+        {{ product.description }}
+      </div>
+      
+      <div id="author" class="book-tab-panel">
+        {% if product.metafields.book.author_bio %}
+          {{ product.metafields.book.author_bio }}
+        {% else %}
+          <p>Information about {{ product.vendor }} coming soon.</p>
+        {% endif %}
+      </div>
+      
+      <div id="reviews" class="book-tab-panel">
+        {% render 'product-reviews', product: product %}
+      </div>
+    </div>
+  </div>
+  
+  <!-- Related Books -->
+  <div class="related-books">
+    <h2>You May Also Like</h2>
+    {% assign related_products = collections.all.products | where: "type", product.type | where: "id", "!=", product.id | limit: 4 %}
+    
+    <div class="related-books-grid">
+      {% for related_product in related_products %}
+        <div class="related-book">
+          <a href="{{ related_product.url }}" class="related-book-link">
+            {{ related_product | img_url: '300x' | img_tag: related_product.title, 'related-book-image' }}
+            <h3 class="related-book-title">{{ related_product.title }}</h3>
+            <p class="related-book-author">{{ related_product.vendor }}</p>
+            <p class="wholesale-notice"><strong>Wholesale Only</strong></p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Classic Book Template",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author_bio",
+      "label": "Show Author Biography",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_books",
+      "label": "Show Related Books",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* Book Product Page Styles */
+  .book-product-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .book-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  /* Product Gallery */
+  .book-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .book-thumbnail-slider {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+  
+  .book-thumbnail img {
+    width: 80px;
+    height: auto;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .book-thumbnail img:hover {
+    opacity: 0.8;
+  }
+  
+  /* Product Info */
+  .book-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: #333;
+  }
+  
+  .book-author {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #555;
+  }
+  
+  .book-by {
+    font-style: italic;
+    color: #777;
+  }
+  
+  .book-price {
+    margin: 1.5rem 0;
+  }
+  
+  .book-current-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+  }
+  
+  .book-original-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 0.5rem;
+  }
+  
+  .book-save-amount {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: #e63946;
+    font-weight: 600;
+  }
+  
+  /* Purchase Form */
+  .book-purchase-form {
+    margin: 1.5rem 0;
+  }
+  
+  .book-format-selector,
+  .book-quantity {
+    margin-bottom: 1rem;
+  }
+  
+  .book-select,
+  .book-quantity-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .book-add-to-cart-button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #4a5568;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .book-add-to-cart-button:hover {
+    background-color: #2d3748;
+  }
+  
+  /* Book Details */
+  .book-summary,
+  .book-details {
+    margin-top: 2rem;
+  }
+  
+  .book-details-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .book-details-table th,
+  .book-details-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+  
+  .book-details-table th {
+    width: 30%;
+    color: #555;
+  }
+  
+  /* Tabs Section */
+  .book-tabs {
+    margin-top: 3rem;
+  }
+  
+  .book-tabs-header {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .book-tab-button {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+  }
+  
+  .book-tab-button.active {
+    color: #4a5568;
+    border-bottom-color: #4a5568;
+  }
+  
+  .book-tab-panel {
+    display: none;
+    padding: 1.5rem 0;
+  }
+  
+  .book-tab-panel.active {
+    display: block;
+  }
+  
+  /* Related Books */
+  .related-books {
+    margin-top: 3rem;
+  }
+  
+  .related-books h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #333;
+  }
+  
+  .related-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .related-book {
+    text-align: center;
+  }
+  
+  .related-book-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    transition: transform 0.2s;
+  }
+  
+  .related-book-link:hover .related-book-image {
+    transform: scale(1.05);
+  }
+  
+  .related-book-title {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  .related-book-author {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .related-book-price {
+    font-weight: 600;
+    color: #4a5568;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .book-product-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .book-tabs-header {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    
+    .related-books-grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+  }
+</style>
+
+<script>
+  // Tab functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.book-tab-button');
+    const tabPanels = document.querySelectorAll('.book-tab-panel');
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons and panels
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabPanels.forEach(panel => panel.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Show corresponding panel
+        const tabId = this.getAttribute('data-tab');
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+    
+    // Thumbnail image click functionality
+    const thumbnails = document.querySelectorAll('.book-thumbnail img');
+    const mainImage = document.querySelector('.book-main-image');
+    
+    if (thumbnails.length > 0 && mainImage) {
+      thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          mainImage.src = this.src.replace('150x', '800x');
+        });
+      });
+    }
+  });
+</script>
